@@ -1,47 +1,30 @@
 @import "tailwindcss";
 
-/* Same design tokens as tanushpersonalwebsite.netlify.app */
 @theme {
-  --color-ink: #0c0b11;
-  --color-surface: #14121c;
-  --color-surface-2: #1b1826;
-  --color-line: #262236;
-  --color-paper: #f2f0f7;
-  --color-muted: #9d97b0;
-  --color-royal: #7d45f5;
-  --color-royal-soft: #b59bff;
-  --color-good: #4fc28a;
-  --color-bad: #e5384a;
-
-  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --font-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
-
-:root { color-scheme: dark; }
 
 body {
-  @apply bg-ink font-sans text-paper antialiased;
+  @apply bg-white font-sans text-neutral-900 antialiased;
 }
 
-h1, h2, h3 { @apply font-display; }
+/* Section label used on every page */
+@utility label {
+  @apply text-xs font-semibold uppercase tracking-wider text-neutral-500;
+}
 
-/* Small reusable pieces */
-@utility eyebrow {
-  @apply font-mono text-xs uppercase tracking-[0.18em] text-royal-soft;
+@utility btn {
+  @apply inline-flex items-center justify-center rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-neutral-700;
 }
-@utility card {
-  @apply rounded-2xl border border-line bg-surface;
+
+@utility btn-outline {
+  @apply inline-flex items-center justify-center rounded-md border border-neutral-300 px-4 py-2 text-sm font-medium text-neutral-900 transition-colors hover:bg-neutral-100;
 }
-@utility btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-royal px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_30px_-8px_rgba(125,69,245,0.7)] transition hover:bg-[#8d5bf7];
-}
-@utility btn-ghost {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-surface px-5 py-2.5 text-sm font-semibold text-paper transition hover:border-royal/60;
-}
+
 @utility input {
-  @apply w-full rounded-lg border border-line bg-surface-2 px-4 py-2.5 text-sm text-paper outline-none transition placeholder:text-muted/60 focus:border-royal focus:ring-2 focus:ring-royal/25;
+  @apply w-full rounded-md border border-neutral-300 px-3 py-2 text-sm outline-none transition-colors focus:border-neutral-900;
 }
-@utility tag {
-  @apply rounded-md border border-line bg-surface-2 px-2.5 py-1 font-mono text-xs text-muted;
+
+@utility link {
+  @apply underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-neutral-900;
 }

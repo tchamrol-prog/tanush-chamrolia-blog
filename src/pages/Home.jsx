@@ -1,144 +1,82 @@
 import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
+import Section from '../components/Section.jsx'
 import posts from '../data/posts.js'
 import { links } from '../data/profile.js'
 import photo from '../assets/tanush.jpg'
 
-const stats = [
-  { label: 'University', value: 'UNC Charlotte' },
-  { label: 'Major', value: 'Computer Science & AI' },
-  { label: 'Graduation', value: 'May 2028' },
-  { label: 'Recent award', value: '1st Place, AWS Jam' },
-]
-
-const explore = [
-  { to: '/professional', eyebrow: 'Professional', title: 'Leadership & experience', text: 'Technology Research Club, ACM Tapia 2026, and work experience.' },
-  { to: '/academic', eyebrow: 'Academic', title: 'Projects & coursework', text: 'Hackathon and Android projects, classes, skills, and awards.' },
-  { to: '/personal', eyebrow: 'Personal', title: 'Outside the classroom', text: 'Chess ratings, the gym, Minecraft, and a Roblox game in progress.' },
-  { to: '/blog', eyebrow: 'Blog', title: 'Notes & write-ups', text: 'What I’m building, learning, and figuring out along the way.' },
-]
+const formatDate = (d) => new Date(d + 'T00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
 
 export default function Home() {
   const { user, isAuthenticated } = useAuth()
   const latest = posts.slice(-3).reverse()
 
+  const contact = [
+    { label: 'Email', value: links.email, href: `mailto:${links.email}` },
+    { label: 'LinkedIn', value: 'in/tanush-chamrolia', href: links.linkedin },
+    { label: 'GitHub', value: 'tanushchamrolia', href: links.github },
+    { label: 'Location', value: 'Charlotte, NC' },
+  ]
+
   return (
-    <div className="mx-auto max-w-6xl px-5">
-      {/* Hero */}
-      <section className="relative grid items-center gap-12 pb-12 pt-14 md:grid-cols-[1.15fr_1fr] md:pt-20">
-        <div className="pointer-events-none absolute -left-40 top-10 -z-10 h-80 w-80 rounded-full bg-royal/20 blur-[120px]" />
-        <div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs text-muted">
-            <span className="h-2 w-2 rounded-full bg-good shadow-[0_0_10px_var(--color-good)]" />
-            Seeking Summer 2027 internships
-          </span>
+    <div className="mx-auto max-w-3xl px-5">
+      {/* Intro */}
+      <section className="pt-16">
+        <img src={photo} alt="Tanush Chamrolia" className="h-24 w-24 rounded-full object-cover" />
+        <h1 className="mt-6 text-3xl font-bold tracking-tight sm:text-4xl">
+          {isAuthenticated ? `Welcome back, ${user.username}` : 'Hi, I’m Tanush'}
+        </h1>
+        <p className="mt-4 text-lg leading-relaxed text-neutral-600">
+          I’m a Computer Science &amp; AI student at UNC Charlotte (class of 2028). Welcome to my portfolio and blog,
+          where I share the projects I’m working on and what I’m learning along the way.
+        </p>
+        <p className="mt-3 text-neutral-600">Currently looking for Summer 2027 internships in software engineering, cloud, and AI.</p>
 
-          <h1 className="mt-6 text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
-            {isAuthenticated ? (
-              <>
-                Welcome back,
-                <br />
-                <span className="text-royal-soft">{user.username}.</span>
-              </>
-            ) : (
-              <>
-                Tanush
-                <br />
-                <span className="text-royal-soft">Chamrolia</span>
-              </>
-            )}
-          </h1>
-          <p className="mt-5 text-lg font-semibold">Computer Science &amp; AI student at UNC Charlotte</p>
-          <p className="mt-3 max-w-xl text-muted">
-            Welcome to my site and blog. I&apos;m a junior who likes building things people actually use, fast. I&apos;ve
-            shipped a hackathon app in 48 hours, I&apos;m building Android apps in Java, and I co-founded UNC Charlotte&apos;s
-            first student-led technology research club. Here I write about what I&apos;m building and learning.
-          </p>
-
-          {/* Call-to-action buttons */}
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/blog" className="btn-primary">Explore Blog →</Link>
-            {isAuthenticated ? (
-              <Link to="/dashboard" className="btn-ghost">My Dashboard</Link>
-            ) : (
-              <Link to="/login" className="btn-ghost">Login</Link>
-            )}
-            <a href={links.linkedin} target="_blank" rel="noreferrer" className="btn-ghost">LinkedIn ↗</a>
-            <a href={links.github} target="_blank" rel="noreferrer" className="btn-ghost">GitHub ↗</a>
-          </div>
-        </div>
-
-        {/* Photo */}
-        <div className="relative mx-auto w-full max-w-sm md:max-w-none">
-          <div className="absolute -inset-3 -z-10 rounded-[28px] bg-gradient-to-br from-royal/50 via-royal/10 to-transparent blur-xl" />
-          <div className="overflow-hidden rounded-3xl border border-royal/40 bg-surface p-2">
-            <img src={photo} alt="Tanush Chamrolia" className="aspect-[4/5] w-full rounded-2xl object-cover" />
-          </div>
-          <span className="absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-full border border-line bg-ink/80 px-3 py-1.5 text-xs backdrop-blur">
-            <span className="h-2 w-2 rounded-full bg-good" />
-            UNC Charlotte · CS &amp; AI &apos;28
-          </span>
+        {/* Call-to-action buttons */}
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link to="/blog" className="btn">Explore Blog</Link>
+          {isAuthenticated ? (
+            <Link to="/dashboard" className="btn-outline">Dashboard</Link>
+          ) : (
+            <Link to="/login" className="btn-outline">Login</Link>
+          )}
         </div>
       </section>
 
-      {/* Quick facts */}
-      <section className="card grid grid-cols-2 divide-line overflow-hidden md:grid-cols-4 md:divide-x">
-        {stats.map((s) => (
-          <div key={s.label} className="border-line p-5 [&:nth-child(-n+2)]:border-b md:[&:nth-child(-n+2)]:border-b-0">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">{s.label}</p>
-            <p className="mt-1.5 font-semibold">{s.value}</p>
-          </div>
-        ))}
-      </section>
-
-      {/* Explore */}
-      <section className="pt-20">
-        <p className="eyebrow">Explore</p>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {explore.map((e) => (
-            <Link key={e.to} to={e.to} className="card group flex flex-col p-6 transition hover:-translate-y-1 hover:border-royal/50">
-              <p className="eyebrow">{e.eyebrow}</p>
-              <h3 className="mt-3 text-xl font-bold">{e.title}</h3>
-              <p className="mt-2 flex-1 text-sm text-muted">{e.text}</p>
-              <span className="mt-5 text-sm font-semibold text-royal-soft group-hover:underline">Open page →</span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* Latest posts */}
-      <section className="pt-20">
-        <div className="flex items-end justify-between">
-          <div>
-            <p className="eyebrow">From the blog</p>
-            <h2 className="mt-2 text-3xl font-bold">Latest posts</h2>
-          </div>
-          <Link to="/blog" className="text-sm font-semibold text-royal-soft hover:underline">All posts →</Link>
-        </div>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
+      {/* Recent posts */}
+      <Section title="Recent posts">
+        <ul className="divide-y divide-neutral-200 border-y border-neutral-200">
           {latest.map((p) => (
-            <Link key={p.id} to={`/blog/${p.id}`} className="card group p-6 transition hover:border-royal/50">
-              <span className="tag">{p.category}</span>
-              <h3 className="mt-4 text-lg font-bold leading-snug group-hover:text-royal-soft">{p.title}</h3>
-              <p className="mt-2 text-sm text-muted">{p.excerpt}</p>
-            </Link>
+            <li key={p.id}>
+              <Link to={`/blog/${p.id}`} className="group flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                <span className="font-medium group-hover:underline">{p.title}</span>
+                <span className="shrink-0 text-sm text-neutral-500">{formatDate(p.date)}</span>
+              </Link>
+            </li>
           ))}
-        </div>
-      </section>
+        </ul>
+        <Link to="/blog" className="link mt-4 inline-block text-sm">All posts →</Link>
+      </Section>
 
-      {/* Bottom call to action */}
-      {!isAuthenticated && (
-        <section className="pt-20">
-          <div className="relative overflow-hidden rounded-3xl border border-royal/40 bg-gradient-to-br from-royal/25 via-surface to-surface px-6 py-12 text-center">
-            <h2 className="text-3xl font-bold">Want to join the conversation?</h2>
-            <p className="mx-auto mt-3 max-w-md text-muted">Log in to leave comments on my posts and see your own dashboard.</p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <Link to="/login" className="btn-primary">Login</Link>
-              <Link to="/blog" className="btn-ghost">Explore Blog</Link>
+      {/* Contact */}
+      <Section title="Contact">
+        <dl className="divide-y divide-neutral-200 border-y border-neutral-200">
+          {contact.map((c) => (
+            <div key={c.label} className="flex gap-4 py-3 text-sm">
+              <dt className="w-24 shrink-0 text-neutral-500">{c.label}</dt>
+              <dd className="min-w-0 break-words">
+                {c.href ? (
+                  <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="link">
+                    {c.value}
+                  </a>
+                ) : (
+                  c.value
+                )}
+              </dd>
             </div>
-          </div>
-        </section>
-      )}
+          ))}
+        </dl>
+      </Section>
     </div>
   )
 }

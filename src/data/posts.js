@@ -1,5 +1,5 @@
 // Blog posts. Each post's id is used in the URL (/blog/:id).
-// Edit these freely — they're written from what's on my portfolio.
+// Edit these freely.
 const posts = [
   {
     id: 1,

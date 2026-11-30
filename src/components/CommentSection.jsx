@@ -55,56 +55,50 @@ export default function CommentSection({ postId }) {
   }
 
   return (
-    <section className="mt-14 border-t border-line pt-10">
-      <h2 className="text-2xl font-bold">
-        Comments <span className="text-muted">({comments.length})</span>
-      </h2>
+    <section className="mt-16 border-t border-neutral-200 pt-10">
+      <h2 className="text-xl font-semibold">Comments ({comments.length})</h2>
 
       {/* Conditional rendering: only logged-in users get the comment box */}
       {isAuthenticated ? (
-        <form onSubmit={handleSubmit} className="card mt-6 p-5">
-          <p className="mb-3 text-sm text-muted">
-            Commenting as <span className="font-semibold text-royal-soft">{user.username}</span>
+        <form onSubmit={handleSubmit} className="mt-6">
+          <p className="mb-2 text-sm text-neutral-500">
+            Commenting as <span className="font-medium text-neutral-900">{user.username}</span>
           </p>
           <textarea
             value={text}
             onChange={(e) => setText(e.target.value)}
             rows={3}
-            placeholder="Share your thoughts..."
+            placeholder="Write a comment..."
             className="input resize-none"
           />
-          {error && <p className="mt-2 text-sm text-bad">{error}</p>}
-          <div className="mt-3 flex justify-end">
-            <button type="submit" className="btn-primary">Post Comment</button>
-          </div>
+          {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
+          <button type="submit" className="btn mt-3">Post comment</button>
         </form>
       ) : (
-        <div className="mt-6 flex flex-col items-center gap-4 rounded-2xl border border-dashed border-royal/50 bg-royal/10 p-8 text-center">
-          <p className="font-medium">🔒 You need to be logged in to leave a comment.</p>
-          <Link to="/login" state={{ from: `/blog/${postId}` }} className="btn-primary">
+        <div className="mt-6 rounded-md border border-neutral-200 bg-neutral-50 p-5 text-sm">
+          <p className="text-neutral-700">You need to be logged in to leave a comment.</p>
+          <Link to="/login" state={{ from: `/blog/${postId}` }} className="btn mt-3">
             Log in to comment
           </Link>
         </div>
       )}
 
-      <ul className="mt-6 space-y-3">
-        {comments.length === 0 && <li className="text-sm text-muted">No comments yet. Be the first!</li>}
+      <ul className="mt-8 divide-y divide-neutral-200">
+        {comments.length === 0 && <li className="text-sm text-neutral-500">No comments yet.</li>}
         {comments.map((c) => (
-          <li key={c.id} className="card flex gap-3 p-4">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-royal/20 font-bold text-royal-soft">
-              {c.author[0].toUpperCase()}
-            </span>
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center justify-between gap-2">
-                <p className="text-sm font-semibold">
-                  {c.author} <span className="font-normal text-muted">· {new Date(c.date).toLocaleDateString()}</span>
-                </p>
-                {user?.username === c.author && (
-                  <button onClick={() => handleDelete(c.id)} className="text-xs text-muted hover:text-bad">Delete</button>
-                )}
-              </div>
-              <p className="mt-1 break-words text-sm text-paper/85">{c.text}</p>
+          <li key={c.id} className="py-4">
+            <div className="flex items-baseline justify-between gap-3">
+              <p className="text-sm">
+                <span className="font-medium">{c.author}</span>{' '}
+                <span className="text-neutral-500">· {new Date(c.date).toLocaleDateString()}</span>
+              </p>
+              {user?.username === c.author && (
+                <button type="button" onClick={() => handleDelete(c.id)} className="text-xs text-neutral-500 hover:text-red-600">
+                  Delete
+                </button>
+              )}
             </div>
+            <p className="mt-1 break-words text-neutral-700">{c.text}</p>
           </li>
         ))}
       </ul>

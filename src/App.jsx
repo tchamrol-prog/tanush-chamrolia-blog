@@ -4,10 +4,8 @@ import Footer from './components/Footer.jsx'
 import ScrollToTop from './components/ScrollToTop.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 import Home from './pages/Home.jsx'
-import Professional from './pages/Professional.jsx'
-import Academic from './pages/Academic.jsx'
+import Portfolio from './pages/Portfolio.jsx'
 import Personal from './pages/Personal.jsx'
-import Contact from './pages/Contact.jsx'
 import Posts from './pages/Posts.jsx'
 import PostDetail from './pages/PostDetail.jsx'
 import Login from './pages/Login.jsx'
@@ -22,10 +20,8 @@ export default function App() {
       <main className="flex-1">
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/professional" element={<Professional />} />
-          <Route path="/academic" element={<Academic />} />
+          <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/personal" element={<Personal />} />
-          <Route path="/contact" element={<Contact />} />
           <Route path="/blog" element={<Posts />} />
           <Route path="/blog/:id" element={<PostDetail />} />
           <Route path="/login" element={<Login />} />
