@@ -1,12 +1,15 @@
+import { links } from '../data/profile.js'
+
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-6 text-sm text-slate-500 sm:flex-row">
-        <p>
-          <span className="font-semibold text-slate-700">Byte</span>
-          <span className="font-semibold text-indigo-600">Notes</span> · A student tech blog
-        </p>
-        <p>Built with React, React Router &amp; Tailwind CSS</p>
+    <footer className="mt-20 border-t border-line">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-8 text-sm text-muted sm:flex-row">
+        <p>© 2026 Tanush Chamrolia · Charlotte, NC</p>
+        <div className="flex gap-5">
+          <a href={`mailto:${links.email}`} className="hover:text-paper">Email</a>
+          <a href={links.linkedin} target="_blank" rel="noreferrer" className="hover:text-paper">LinkedIn</a>
+          <a href={links.github} target="_blank" rel="noreferrer" className="hover:text-paper">GitHub</a>
+        </div>
       </div>
     </footer>
   )

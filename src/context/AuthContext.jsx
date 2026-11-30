@@ -6,7 +6,7 @@ const USERS = [
   { username: 'demo', password: 'demo123', name: 'Demo User' },
 ]
 
-const STORAGE_KEY = 'bytenotes-user'
+const STORAGE_KEY = 'tc-user'
 
 // 1. Create the context
 const AuthContext = createContext(null)

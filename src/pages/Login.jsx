@@ -40,51 +40,39 @@ export default function Login() {
     navigate(redirectTo, { replace: true })
   }
 
-  const inputClass = (hasError) =>
-    `w-full rounded-lg border px-4 py-2.5 text-sm outline-none transition focus:ring-2 ${
-      hasError
-        ? 'border-red-400 focus:ring-red-100'
-        : 'border-slate-300 focus:border-indigo-500 focus:ring-indigo-100'
-    }`
+  const fieldClass = (hasError) => `input ${hasError ? '!border-bad focus:!ring-bad/25' : ''}`
 
   return (
-    <div className="flex min-h-[calc(100vh-8rem)] items-center justify-center bg-gradient-to-br from-indigo-50 to-violet-50 px-4 py-12">
-      <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl ring-1 ring-slate-100">
+    <div className="relative flex min-h-[calc(100vh-9rem)] items-center justify-center px-5 py-14">
+      <div className="pointer-events-none absolute left-1/2 top-1/3 -z-10 h-80 w-80 -translate-x-1/2 rounded-full bg-royal/25 blur-[120px]" />
+      <div className="card w-full max-w-md p-8 shadow-2xl">
         <div className="text-center">
-          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-600 font-mono text-white">
-            {'</>'}
-          </span>
-          <h1 className="mt-4 text-2xl font-bold text-slate-900">Welcome back</h1>
-          <p className="mt-1 text-sm text-slate-500">Log in to comment and access your dashboard</p>
+          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-royal font-bold text-white">TC</span>
+          <h1 className="mt-4 text-3xl font-extrabold">Welcome back</h1>
+          <p className="mt-1 text-sm text-muted">Log in to comment on posts and open your dashboard</p>
         </div>
 
         {errors.form && (
-          <div className="mt-6 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700 ring-1 ring-red-200">
-            {errors.form}
-          </div>
+          <div className="mt-6 rounded-lg border border-bad/40 bg-bad/10 px-4 py-3 text-sm text-bad">{errors.form}</div>
         )}
 
         <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
           <div>
-            <label htmlFor="username" className="mb-1 block text-sm font-medium text-slate-700">
-              Username
-            </label>
+            <label htmlFor="username" className="mb-1.5 block text-sm font-medium">Username</label>
             <input
               id="username"
               type="text"
               autoComplete="username"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              className={inputClass(errors.username)}
+              className={fieldClass(errors.username)}
               placeholder="e.g. demo"
             />
-            {errors.username && <p className="mt-1 text-sm text-red-600">{errors.username}</p>}
+            {errors.username && <p className="mt-1 text-sm text-bad">{errors.username}</p>}
           </div>
 
           <div>
-            <label htmlFor="password" className="mb-1 block text-sm font-medium text-slate-700">
-              Password
-            </label>
+            <label htmlFor="password" className="mb-1.5 block text-sm font-medium">Password</label>
             <div className="relative">
               <input
                 id="password"
@@ -92,44 +80,31 @@ export default function Login() {
                 autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className={inputClass(errors.password)}
+                className={fieldClass(errors.password)}
                 placeholder="••••••"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute inset-y-0 right-3 text-xs font-medium text-slate-500 hover:text-indigo-600"
+                className="absolute inset-y-0 right-3 text-xs font-medium text-muted hover:text-royal-soft"
               >
                 {showPassword ? 'Hide' : 'Show'}
               </button>
             </div>
-            {errors.password && <p className="mt-1 text-sm text-red-600">{errors.password}</p>}
+            {errors.password && <p className="mt-1 text-sm text-bad">{errors.password}</p>}
           </div>
 
-          <button
-            type="submit"
-            className="w-full rounded-lg bg-indigo-600 py-2.5 font-semibold text-white shadow-sm transition hover:bg-indigo-700"
-          >
-            Log in
-          </button>
+          <button type="submit" className="btn-primary w-full">Log in</button>
         </form>
 
-        <div className="mt-6 rounded-lg bg-slate-50 p-4 text-sm text-slate-600">
-          <p className="font-semibold text-slate-700">Demo accounts</p>
-          <p className="mt-1">
-            <code className="rounded bg-white px-1.5 py-0.5 ring-1 ring-slate-200">demo</code> /{' '}
-            <code className="rounded bg-white px-1.5 py-0.5 ring-1 ring-slate-200">demo123</code>
-          </p>
-          <p className="mt-1">
-            <code className="rounded bg-white px-1.5 py-0.5 ring-1 ring-slate-200">tanush</code> /{' '}
-            <code className="rounded bg-white px-1.5 py-0.5 ring-1 ring-slate-200">react123</code>
-          </p>
+        <div className="mt-6 rounded-xl border border-line bg-surface-2 p-4 text-sm text-muted">
+          <p className="font-semibold text-paper">Demo accounts</p>
+          <p className="mt-2"><code className="tag">demo</code> / <code className="tag">demo123</code></p>
+          <p className="mt-2"><code className="tag">tanush</code> / <code className="tag">react123</code></p>
         </div>
 
-        <p className="mt-6 text-center text-sm text-slate-500">
-          <Link to="/" className="font-medium text-indigo-600 hover:underline">
-            ← Back to home
-          </Link>
+        <p className="mt-6 text-center text-sm">
+          <Link to="/" className="text-royal-soft hover:underline">← Back to home</Link>
         </p>
       </div>
     </div>

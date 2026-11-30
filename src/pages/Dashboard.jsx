@@ -6,10 +6,10 @@ import posts from '../data/posts.js'
 export default function Dashboard() {
   const { user, logout } = useAuth()
 
-  // Count this user's comments across all posts
+  // Find this user's comments across every post
   const myComments = posts.flatMap((p) => {
     try {
-      const list = JSON.parse(localStorage.getItem(`bytenotes-comments-${p.id}`)) || []
+      const list = JSON.parse(localStorage.getItem(`tc-comments-${p.id}`)) || []
       return list.filter((c) => c.author === user.username).map((c) => ({ ...c, post: p }))
     } catch {
       return []
@@ -17,46 +17,41 @@ export default function Dashboard() {
   })
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12">
-      <div className="flex flex-col gap-4 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 p-8 text-white sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="text-sm text-indigo-100">Dashboard</p>
-          <h1 className="text-3xl font-extrabold">Hey {user.name || user.username} 👋</h1>
-          <p className="mt-1 text-indigo-100">You're logged in as @{user.username}.</p>
-        </div>
-        <button
-          onClick={logout}
-          className="rounded-lg bg-white/15 px-5 py-2 font-semibold transition hover:bg-white/25"
-        >
-          Logout
-        </button>
-      </div>
-
-      <div className="mt-8 grid gap-6 sm:grid-cols-2">
-        <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-100">
-          <p className="text-sm text-slate-500">Posts available</p>
-          <p className="mt-1 text-4xl font-extrabold text-slate-900">{posts.length}</p>
-        </div>
-        <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-100">
-          <p className="text-sm text-slate-500">Your comments</p>
-          <p className="mt-1 text-4xl font-extrabold text-indigo-600">{myComments.length}</p>
+    <div className="mx-auto max-w-4xl px-5 pt-14">
+      <div className="relative overflow-hidden rounded-3xl border border-royal/40 bg-gradient-to-br from-royal/30 via-surface to-surface p-8">
+        <p className="eyebrow">Dashboard</p>
+        <div className="mt-2 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h1 className="text-4xl font-extrabold">Hey {user.name || user.username} 👋</h1>
+            <p className="mt-1 text-muted">You&apos;re logged in as @{user.username}. You can comment on any blog post.</p>
+          </div>
+          <button onClick={logout} className="btn-ghost hover:!border-bad/60 hover:text-bad">Logout</button>
         </div>
       </div>
 
-      <h2 className="mt-10 text-xl font-bold text-slate-900">Your recent comments</h2>
+      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <div className="card p-6">
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">Posts to read</p>
+          <p className="mt-1 font-display text-4xl font-extrabold">{posts.length}</p>
+        </div>
+        <div className="card p-6">
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">Your comments</p>
+          <p className="mt-1 font-display text-4xl font-extrabold text-royal-soft">{myComments.length}</p>
+        </div>
+      </div>
+
+      <h2 className="mt-12 text-2xl font-bold">Your recent comments</h2>
       {myComments.length === 0 ? (
-        <div className="mt-4 rounded-xl border border-dashed border-slate-300 p-6 text-center text-slate-500">
-          You haven't commented yet.{' '}
-          <Link to="/posts" className="font-medium text-indigo-600 hover:underline">
-            Browse the blog →
-          </Link>
+        <div className="mt-4 rounded-2xl border border-dashed border-line p-8 text-center text-muted">
+          You haven&apos;t commented yet.{' '}
+          <Link to="/blog" className="font-semibold text-royal-soft hover:underline">Browse the blog →</Link>
         </div>
       ) : (
         <ul className="mt-4 space-y-3">
           {myComments.map((c) => (
-            <li key={c.id} className="rounded-xl bg-white p-4 shadow-sm ring-1 ring-slate-100">
-              <p className="text-sm text-slate-700">"{c.text}"</p>
-              <Link to={`/posts/${c.post.id}`} className="mt-1 block text-xs font-medium text-indigo-600 hover:underline">
+            <li key={c.id} className="card p-4">
+              <p className="text-sm">&ldquo;{c.text}&rdquo;</p>
+              <Link to={`/blog/${c.post.id}`} className="mt-1 block text-xs font-semibold text-royal-soft hover:underline">
                 on {c.post.title}
               </Link>
             </li>

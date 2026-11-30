@@ -2,9 +2,20 @@ import { useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
 
+const navItems = [
+  { to: '/', label: 'Home', end: true },
+  { to: '/professional', label: 'Professional' },
+  { to: '/academic', label: 'Academic' },
+  { to: '/personal', label: 'Personal' },
+  { to: '/blog', label: 'Blog' },
+  { to: '/contact', label: 'Contact' },
+]
+
 const linkClass = ({ isActive }) =>
-  `rounded-md px-3 py-2 text-sm font-medium transition ${
-    isActive ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:text-indigo-600'
+  `rounded-lg px-3 py-1.5 text-sm transition ${
+    isActive
+      ? 'border border-royal/50 bg-surface-2 text-paper shadow-[inset_0_-2px_0_var(--color-royal)]'
+      : 'border border-transparent text-muted hover:text-paper'
   }`
 
 export default function Navbar() {
@@ -18,83 +29,70 @@ export default function Navbar() {
     navigate('/')
   }
 
-  // Login / Logout area changes depending on whether a user is logged in
+  // The right side of the navbar changes based on whether someone is logged in
   const authArea = isAuthenticated ? (
-    <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
-      <span className="flex items-center gap-2 text-sm text-slate-600">
-        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white">
+    <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:gap-3">
+      <Link to="/dashboard" onClick={() => setOpen(false)} className="flex items-center gap-2 text-sm text-muted hover:text-paper">
+        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-royal text-xs font-bold text-white">
           {user.username[0].toUpperCase()}
         </span>
-        Hi, <span className="font-semibold text-slate-800">{user.username}</span>
-      </span>
-      <button
-        onClick={handleLogout}
-        className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-red-300 hover:bg-red-50 hover:text-red-600"
-      >
+        <span>
+          Hi, <span className="font-semibold text-paper">{user.username}</span>
+        </span>
+      </Link>
+      <button onClick={handleLogout} className="btn-ghost !px-4 !py-1.5 hover:!border-bad/60 hover:text-bad">
         Logout
       </button>
     </div>
   ) : (
-    <Link
-      to="/login"
-      onClick={() => setOpen(false)}
-      className="rounded-lg bg-indigo-600 px-4 py-2 text-center text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
-    >
+    <Link to="/login" onClick={() => setOpen(false)} className="btn-primary !px-4 !py-1.5">
       Login
     </Link>
   )
 
   return (
-    <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-        <Link to="/" className="flex items-center gap-2 text-xl font-extrabold tracking-tight">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 font-mono text-sm text-white">
-            {'</>'}
-          </span>
-          <span>
-            Byte<span className="text-indigo-600">Notes</span>
-          </span>
+    <header className="sticky top-0 z-30 border-b border-line/70 bg-ink/85 backdrop-blur-md">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
+        <Link to="/" className="flex items-center gap-2.5 font-semibold">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-royal text-xs font-bold text-white">TC</span>
+          <span>Tanush Chamrolia</span>
         </Link>
 
-        {/* Desktop menu */}
-        <div className="hidden items-center gap-6 sm:flex">
+        {/* Desktop */}
+        <div className="hidden items-center gap-5 lg:flex">
           <div className="flex items-center gap-1">
-            <NavLink to="/" end className={linkClass}>Home</NavLink>
-            <NavLink to="/posts" className={linkClass}>Blog</NavLink>
-            {isAuthenticated && (
-              <NavLink to="/dashboard" className={linkClass}>Dashboard</NavLink>
-            )}
+            {navItems.map((item) => (
+              <NavLink key={item.to} to={item.to} end={item.end} className={linkClass}>
+                {item.label}
+              </NavLink>
+            ))}
           </div>
+          <span className="h-6 w-px bg-line" />
           {authArea}
         </div>
 
-        {/* Mobile menu button */}
+        {/* Mobile toggle */}
         <button
-          className="rounded-md p-2 text-slate-600 hover:bg-slate-100 sm:hidden"
+          type="button"
+          className="rounded-lg p-2 text-muted hover:bg-surface-2 hover:text-paper lg:hidden"
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
+          aria-expanded={open}
         >
           <svg className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-            {open ? (
-              <path strokeLinecap="round" d="M6 6l12 12M18 6L6 18" />
-            ) : (
-              <path strokeLinecap="round" d="M4 7h16M4 12h16M4 17h16" />
-            )}
+            {open ? <path strokeLinecap="round" d="M6 6l12 12M18 6L6 18" /> : <path strokeLinecap="round" d="M4 7h16M4 12h16M4 17h16" />}
           </svg>
         </button>
       </nav>
 
-      {/* Mobile menu */}
       {open && (
-        <div className="flex flex-col gap-3 border-t border-slate-200 px-4 py-4 sm:hidden">
-          <NavLink to="/" end className={linkClass} onClick={() => setOpen(false)}>Home</NavLink>
-          <NavLink to="/posts" className={linkClass} onClick={() => setOpen(false)}>Blog</NavLink>
-          {isAuthenticated && (
-            <NavLink to="/dashboard" className={linkClass} onClick={() => setOpen(false)}>
-              Dashboard
+        <div className="flex flex-col gap-2 border-t border-line px-5 py-4 lg:hidden">
+          {navItems.map((item) => (
+            <NavLink key={item.to} to={item.to} end={item.end} className={linkClass} onClick={() => setOpen(false)}>
+              {item.label}
             </NavLink>
-          )}
-          {authArea}
+          ))}
+          <div className="mt-2 border-t border-line pt-4">{authArea}</div>
         </div>
       )}
     </header>

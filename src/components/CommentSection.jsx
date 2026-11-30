@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
 
-const storageKey = (postId) => `bytenotes-comments-${postId}`
+const storageKey = (postId) => `tc-comments-${postId}`
 
 function loadComments(postId) {
   try {
@@ -55,74 +55,55 @@ export default function CommentSection({ postId }) {
   }
 
   return (
-    <section className="mt-12 border-t border-slate-200 pt-8">
-      <h2 className="text-2xl font-bold text-slate-900">
-        Comments <span className="text-slate-400">({comments.length})</span>
+    <section className="mt-14 border-t border-line pt-10">
+      <h2 className="text-2xl font-bold">
+        Comments <span className="text-muted">({comments.length})</span>
       </h2>
 
       {/* Conditional rendering: only logged-in users get the comment box */}
       {isAuthenticated ? (
-        <form onSubmit={handleSubmit} className="mt-6 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <p className="mb-3 text-sm text-slate-600">
-            Commenting as <span className="font-semibold text-indigo-600">{user.username}</span>
+        <form onSubmit={handleSubmit} className="card mt-6 p-5">
+          <p className="mb-3 text-sm text-muted">
+            Commenting as <span className="font-semibold text-royal-soft">{user.username}</span>
           </p>
           <textarea
             value={text}
             onChange={(e) => setText(e.target.value)}
             rows={3}
             placeholder="Share your thoughts..."
-            className="w-full resize-none rounded-lg border border-slate-300 p-3 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+            className="input resize-none"
           />
-          {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
+          {error && <p className="mt-2 text-sm text-bad">{error}</p>}
           <div className="mt-3 flex justify-end">
-            <button
-              type="submit"
-              className="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700"
-            >
-              Post Comment
-            </button>
+            <button type="submit" className="btn-primary">Post Comment</button>
           </div>
         </form>
       ) : (
-        <div className="mt-6 flex flex-col items-center gap-3 rounded-xl border border-dashed border-indigo-300 bg-indigo-50 p-6 text-center">
-          <p className="font-medium text-slate-700">🔒 You need to be logged in to leave a comment.</p>
-          <Link
-            to="/login"
-            state={{ from: `/posts/${postId}` }}
-            className="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700"
-          >
+        <div className="mt-6 flex flex-col items-center gap-4 rounded-2xl border border-dashed border-royal/50 bg-royal/10 p-8 text-center">
+          <p className="font-medium">🔒 You need to be logged in to leave a comment.</p>
+          <Link to="/login" state={{ from: `/blog/${postId}` }} className="btn-primary">
             Log in to comment
           </Link>
         </div>
       )}
 
-      <ul className="mt-6 space-y-4">
-        {comments.length === 0 && (
-          <li className="text-sm text-slate-500">No comments yet. Be the first!</li>
-        )}
+      <ul className="mt-6 space-y-3">
+        {comments.length === 0 && <li className="text-sm text-muted">No comments yet. Be the first!</li>}
         {comments.map((c) => (
-          <li key={c.id} className="flex gap-3 rounded-xl bg-white p-4 shadow-sm ring-1 ring-slate-100">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-indigo-100 font-bold text-indigo-700">
+          <li key={c.id} className="card flex gap-3 p-4">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-royal/20 font-bold text-royal-soft">
               {c.author[0].toUpperCase()}
             </span>
-            <div className="flex-1">
+            <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2">
-                <p className="text-sm font-semibold text-slate-800">
-                  {c.author}{' '}
-                  <span className="font-normal text-slate-400">
-                    · {new Date(c.date).toLocaleDateString()}
-                  </span>
+                <p className="text-sm font-semibold">
+                  {c.author} <span className="font-normal text-muted">· {new Date(c.date).toLocaleDateString()}</span>
                 </p>
                 {user?.username === c.author && (
-                  <button
-                    onClick={() => handleDelete(c.id)}
-                    className="text-xs text-slate-400 hover:text-red-600"
-                  >
-                    Delete
-                  </button>
+                  <button onClick={() => handleDelete(c.id)} className="text-xs text-muted hover:text-bad">Delete</button>
                 )}
               </div>
-              <p className="mt-1 text-sm text-slate-700">{c.text}</p>
+              <p className="mt-1 break-words text-sm text-paper/85">{c.text}</p>
             </div>
           </li>
         ))}
